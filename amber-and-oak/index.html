@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amber & Oak — a small coffee shop on Oak & 5th</title>
+  <meta name="description" content="A fifteen-seat coffee shop with one espresso machine, a rotating single origin, and a short list of things we're good at. Open at 6:47 a.m." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --oak:        #1B140E;
+      --oak-2:      #251B14;
+      --oak-line:   #3A2C21;
+      --amber:      #F0A64B;
+      --amber-deep: #B57327;
+      --cream:      #EFE5D0;
+      --smoke:      #8F8479;
+
+      --f-display: "Newsreader", ui-serif, Georgia, serif;
+      --f-body:    "Inter", system-ui, sans-serif;
+      --f-mono:    "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+      --page: min(1120px, 92vw);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background: var(--oak);
+      color: var(--cream);
+      font-family: var(--f-body);
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* ── Wrap ───────────────────────────────────────────── */
+    .wrap { width: var(--page); margin: 0 auto; }
+
+    /* ── Header ─────────────────────────────────────────── */
+    header {
+      padding: 28px 0 0;
+    }
+    .bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .mark {
+      font-family: var(--f-display);
+      font-weight: 400;
+      font-size: 20px;
+      letter-spacing: 0.01em;
+    }
+    .mark .amp {
+      color: var(--amber);
+      font-style: italic;
+      font-weight: 300;
+      padding: 0 0.05em;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 26px;
+      margin: 0;
+      padding: 0;
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--smoke);
+    }
+    nav a:hover { color: var(--cream); }
+
+    /* ── Hero ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      padding: 96px 0 128px;
+      isolation: isolate;
+    }
+    /* the one accessory: an amber glow, like light through honey. */
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: -12%;
+      top: -6%;
+      width: 780px;
+      height: 780px;
+      max-width: 90vw;
+      max-height: 90vw;
+      background:
+        radial-gradient(closest-side,
+          rgba(240,166,75,0.65) 0%,
+          rgba(240,166,75,0.28) 32%,
+          rgba(181,115,39,0.12) 55%,
+          rgba(27,20,14,0)      72%);
+      filter: blur(2px);
+      pointer-events: none;
+      animation: breathe 9s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%,100% { opacity: 0.9; transform: scale(1); }
+      50%     { opacity: 1;   transform: scale(1.03); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before { animation: none; }
+    }
+
+    .eyebrow {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin: 0 0 34px;
+    }
+    .eyebrow .dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--amber);
+      border-radius: 50%;
+      margin: 0 12px 2px;
+      vertical-align: middle;
+    }
+
+    h1.headline {
+      font-family: var(--f-display);
+      font-weight: 300;
+      font-size: clamp(52px, 9vw, 128px);
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      color: var(--cream);
+      margin: 0 0 40px;
+      max-width: 12ch;
+    }
+    h1 .glow {
+      color: var(--amber);
+      font-style: italic;
+      font-weight: 300;
+      text-shadow: 0 0 42px rgba(240,166,75,0.35);
+    }
+
+    .lede {
+      max-width: 46ch;
+      color: var(--cream);
+      opacity: 0.86;
+      font-size: 18px;
+      line-height: 1.55;
+      margin: 0 0 44px;
+    }
+
+    .find-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px 28px;
+      font-family: var(--f-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--smoke);
+    }
+    .find-row strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+    .rule {
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--oak-line);
+    }
+
+    /* ── Section frame ──────────────────────────────────── */
+    section {
+      padding: 96px 0;
+      border-top: 1px solid var(--oak-line);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 48px;
+      align-items: baseline;
+      margin-bottom: 56px;
+    }
+    .kicker {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber-deep);
+    }
+    .section-title {
+      font-family: var(--f-display);
+      font-weight: 400;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.005em;
+      margin: 0;
+      color: var(--cream);
+    }
+
+    /* ── Today's Pour (the craft spec) ──────────────────── */
+    .pour {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .pour-note p {
+      margin: 0 0 18px;
+      max-width: 42ch;
+      color: var(--cream);
+      opacity: 0.86;
+    }
+    .pour-note .attribution {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      color: var(--smoke);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 28px;
+    }
+
+    .spec {
+      font-family: var(--f-mono);
+      font-size: 14px;
+      line-height: 1.9;
+      background: var(--oak-2);
+      border: 1px solid var(--oak-line);
+      padding: 28px 32px;
+      color: var(--cream);
+    }
+    .spec dt {
+      color: var(--smoke);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11.5px;
+      float: left;
+      width: 42%;
+    }
+    .spec dd {
+      margin: 0 0 8px;
+      padding-left: 42%;
+      color: var(--cream);
+    }
+    .spec .num { color: var(--amber); }
+    .spec-head {
+      font-family: var(--f-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 0 0 18px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .spec-head .ts { color: var(--smoke); }
+    hr.dashed {
+      border: 0;
+      border-top: 1px dashed var(--oak-line);
+      margin: 16px 0;
+    }
+
+    /* ── Menu ───────────────────────────────────────────── */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 56px 72px;
+    }
+    .menu h3 {
+      font-family: var(--f-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber-deep);
+      margin: 0 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--oak-line);
+    }
+    .menu ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .menu li {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--oak-line);
+    }
+    .menu li:last-child { border-bottom: 0; }
+    .menu .name {
+      font-family: var(--f-display);
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: -0.005em;
+      color: var(--cream);
+    }
+    .menu .desc {
+      color: var(--smoke);
+      font-size: 14px;
+      flex: 1;
+    }
+    .menu .price {
+      font-family: var(--f-mono);
+      font-size: 13px;
+      color: var(--amber);
+    }
+
+    /* ── The room ───────────────────────────────────────── */
+    .room {
+      max-width: 62ch;
+    }
+    .room p {
+      font-family: var(--f-display);
+      font-weight: 300;
+      font-size: clamp(22px, 2.4vw, 28px);
+      line-height: 1.45;
+      color: var(--cream);
+      margin: 0 0 20px;
+    }
+    .room .caption {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-top: 32px;
+    }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--oak-line);
+      padding: 56px 0 44px;
+      font-family: var(--f-mono);
+      font-size: 12px;
+      color: var(--smoke);
+      letter-spacing: 0.06em;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+    footer h4 {
+      color: var(--amber-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      font-weight: 500;
+      margin: 0 0 14px;
+    }
+    footer .cream { color: var(--cream); text-transform: none; letter-spacing: 0.02em; font-size: 13px; line-height: 1.7; }
+    footer .fine {
+      margin-top: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 22px;
+      border-top: 1px solid var(--oak-line);
+      text-transform: uppercase;
+    }
+
+    /* ── Small screens ──────────────────────────────────── */
+    @media (max-width: 820px) {
+      .hero { padding: 64px 0 80px; }
+      .hero::before { right: -30%; top: -6%; width: 620px; height: 620px; }
+      .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px; }
+      .pour { grid-template-columns: 1fr; gap: 32px; }
+      .menu { grid-template-columns: 1fr; gap: 40px; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="bar">
+        <div class="mark">Amber <span class="amp">&amp;</span> Oak</div>
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#pour">Today's Pour</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#room">The Room</a></li>
+            <li><a href="#find">Find Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO ─────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-headline">
+      <p class="eyebrow">Corner of Oak &amp; Fifth <span class="dot" aria-hidden="true"></span> Est. Winter 2019</p>
+      <h1 id="hero-headline" class="headline">
+        Open at 6:47.<br>
+        First <span class="glow">pour</span> at 7:00.
+      </h1>
+      <p class="lede">
+        A fifteen-seat coffee shop with one espresso machine, a rotating single
+        origin, and a short list of things we're good at. Come in for the
+        quiet hour before the day starts.
+      </p>
+      <div class="find-row" id="find">
+        <span><strong>Mon–Fri</strong>&nbsp;&nbsp;6:47a &ndash; 5:00p</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span><strong>Sat</strong>&nbsp;&nbsp;7:30a &ndash; 3:00p</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span><strong>Sun</strong>&nbsp;&nbsp;Closed</span>
+      </div>
+    </section>
+
+    <!-- TODAY'S POUR ─────────────────────────────────── -->
+    <section id="pour" aria-labelledby="pour-title">
+      <div class="section-head">
+        <p class="kicker">01 · The bar</p>
+        <h2 class="section-title" id="pour-title">Today's pour, written down so you don't have to ask.</h2>
+      </div>
+      <div class="pour">
+        <div class="pour-note">
+          <p>
+            We change the single origin every ten to fourteen days, whenever
+            the last kilo runs out. This week it's a natural process
+            Yirgacheffe: apricot, brown sugar, a little tea in the finish.
+            Best as espresso; drinkable as filter.
+          </p>
+          <p>
+            If you want the recipe to try at home, we'll write it on the
+            back of a napkin. Ask for Simon.
+          </p>
+          <p class="attribution">Roasted three days ago · Ground to order</p>
+        </div>
+        <dl class="spec" aria-label="Espresso recipe">
+          <p class="spec-head"><span>Espresso · House</span><span class="ts">08 · 09 · 26</span></p>
+          <dt>Origin</dt><dd>Yirgacheffe, Ethiopia</dd>
+          <dt>Process</dt><dd>Natural</dd>
+          <dt>Roast</dt><dd>Light–medium</dd>
+          <hr class="dashed" />
+          <dt>Dose</dt><dd><span class="num">18.0</span>&nbsp;g in</dd>
+          <dt>Yield</dt><dd><span class="num">36.0</span>&nbsp;g out</dd>
+          <dt>Time</dt><dd><span class="num">27</span>&nbsp;s</dd>
+          <dt>Temp</dt><dd><span class="num">93</span>&nbsp;°C</dd>
+          <hr class="dashed" />
+          <dt>Notes</dt><dd>Apricot · brown sugar · black tea</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- MENU ─────────────────────────────────────────── -->
+    <section id="menu" aria-labelledby="menu-title">
+      <div class="section-head">
+        <p class="kicker">02 · The short list</p>
+        <h2 class="section-title" id="menu-title">Nine drinks. Two things to eat. That's the menu.</h2>
+      </div>
+      <div class="menu">
+        <div>
+          <h3>Espresso &amp; milk</h3>
+          <ul>
+            <li><span class="name">Espresso</span><span class="desc">Single or double, please say.</span><span class="price">3.50</span></li>
+            <li><span class="name">Macchiato</span><span class="desc">A thumbprint of milk.</span><span class="price">3.75</span></li>
+            <li><span class="name">Cortado</span><span class="desc">4 oz. Equal parts, done properly.</span><span class="price">4.25</span></li>
+            <li><span class="name">Flat white</span><span class="desc">6 oz. Not a small latte.</span><span class="price">4.75</span></li>
+            <li><span class="name">Cappuccino</span><span class="desc">6 oz. Foam you can spoon.</span><span class="price">4.75</span></li>
+            <li><span class="name">Latte</span><span class="desc">10 oz. Whole, oat, or none.</span><span class="price">5.25</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Filter &amp; more</h3>
+          <ul>
+            <li><span class="name">V60 pour-over</span><span class="desc">Today's origin, 300 ml, five minutes.</span><span class="price">5.50</span></li>
+            <li><span class="name">Batch brew</span><span class="desc">Already made. Still very good.</span><span class="price">4.00</span></li>
+            <li><span class="name">Cold brew</span><span class="desc">Twelve hours. No ice, unless.</span><span class="price">4.75</span></li>
+            <li><span class="name">Sourdough toast</span><span class="desc">Cultured butter &amp; sea salt.</span><span class="price">4.50</span></li>
+            <li><span class="name">Almond croissant</span><span class="desc">Made next door on Thursdays.</span><span class="price">4.75</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE ROOM ─────────────────────────────────────── -->
+    <section id="room" aria-labelledby="room-title">
+      <div class="section-head">
+        <p class="kicker">03 · The room</p>
+        <h2 class="section-title" id="room-title">Fifteen seats, oak floors, one window that catches the sun by nine.</h2>
+      </div>
+      <div class="room">
+        <p>
+          The shop is one long room, painted the colour of unbleached paper,
+          with a bar down the middle and a bench along the window. There is
+          no music before eight. There is no Wi-Fi password. There is a shelf
+          of second-hand books you're welcome to read for as long as your
+          cup lasts.
+        </p>
+        <p class="caption">214 Oak Street · Two doors down from the bakery</p>
+      </div>
+    </section>
+
+    <!-- FOOTER ──────────────────────────────────────── -->
+    <footer>
+      <div class="foot-grid">
+        <div>
+          <h4>Amber &amp; Oak</h4>
+          <p class="cream">A small coffee shop on the corner of Oak &amp; Fifth. Fifteen seats, one machine, whatever's on the shelf we brewed today.</p>
+        </div>
+        <div>
+          <h4>Find us</h4>
+          <p class="cream">214 Oak Street<br>Portland, ME 04101</p>
+        </div>
+        <div>
+          <h4>Hours</h4>
+          <p class="cream">Mon–Fri · 6:47 – 17:00<br>Sat · 7:30 – 15:00<br>Sun · closed</p>
+        </div>
+        <div>
+          <h4>Say hi</h4>
+          <p class="cream">hello@amberandoak.co<br>@amberandoak</p>
+        </div>
+      </div>
+      <div class="fine">
+        <span>© Amber &amp; Oak, since 2019</span>
+        <span>Brewed today.</span>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
